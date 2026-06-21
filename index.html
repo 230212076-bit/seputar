@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seputaruinar – Seputar UIN Ar-Raniry</title>
+  <!-- Menghubungkan ke file CSS eksternal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="ticker">
+      <span class="ticker-label">🔴 TERKINI</span>
+      <span class="ticker-text" id="tickerText">Mahasiswa UIN Ar-Raniry Raih Prestasi Internasional di Bidang Riset Islami | Pendaftaran Mahasiswa Baru Gelombang 2 Dibuka | Festival Seni Budaya Aceh Digelar di Kampus</span>
+    </div>
+    <div>
+      <span id="waktuSekarang"></span>
+      <a href="#" onclick="bukaAdmin()">⚙ Admin</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container header-inner">
+    <a class="logo-wrap" href="#" onclick="tampilHalaman('beranda')">
+      <div class="logo-icon"><span>S</span></div>
+      <div class="logo-text">
+        <h1>Seputaruinar</h1>
+        <p>Portal Informasi UIN Ar-Raniry Banda Aceh</p>
+      </div>
+    </a>
+    <nav id="mainNav">
+      <button class="nav-link active" onclick="tampilHalaman('beranda')">Beranda</button>
+      <button class="nav-link" onclick="tampilHalaman('berita')">Berita</button>
+      <button class="nav-link" onclick="tampilHalaman('event')">Event</button>
+      <button class="nav-link" onclick="tampilHalaman('galeri')">Galeri</button>
+      <button class="nav-link" onclick="tampilHalaman('tentang')">Tentang</button>
+    </nav>
+    <div class="header-right">
+      <input type="text" id="searchInput" placeholder="🔍 Cari berita..." oninput="cariBerita(this.value)" onfocus="tampilHalaman('cari')">
+    </div>
+  </div>
+</header>
+
+<!-- ============ HALAMAN BERANDA ============ -->
+<div id="hal-beranda">
+  <div class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="card" id="heroCard" onclick="bukaArtikel(0)">
+            <div class="hero-img-placeholder" style="font-size:90px">🕌</div>
+            <div class="hero-overlay">
+              <span class="badge badge-berita">Berita Utama</span>
+              <h2>UIN Ar-Raniry Canangkan Program Riset Islam Nusantara Bertaraf Internasional</h2>
+              <div class="hero-meta">📅 21 Juni 2026 &nbsp;|&nbsp; 👁 2.340 Dibaca &nbsp;|&nbsp; ✍ Tim Redaksi</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-sidebar" id="heroSidebar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Berita Terbaru -->
+    <section class="section">
+      <div class="section-header">
+        <div><span class="section-title">Berita Terbaru</span></div>
+        <a href="#" class="tag-lihat" onclick="tampilHalaman('berita')">Lihat Semua →</a>
+      </div>
+      <div class="grid-3" id="gridBeritaTerbaru"></div>
+    </section>
+
+    <!-- Event Mendatang -->
+    <section class="section" style="border-top:2px solid var(--abu-sangat-terang); padding-top:32px;">
+      <div class="section-header">
+        <div><span class="section-title">Event Mendatang</span></div>
+        <a href="#" class="tag-lihat" onclick="tampilHalaman('event')">Lihat Semua →</a>
+      </div>
+      <div class="grid-2" id="gridEvent"></div>
+    </section>
+
+    <!-- Galeri Singkat -->
+    <section class="section" style="border-top:2px solid var(--abu-sangat-terang); padding-top:32px;">
+      <div class="section-header">
+        <div><span class="section-title">Galeri Terbaru</span></div>
+        <a href="#" class="tag-lihat" onclick="tampilHalaman('galeri')">Lihat Semua →</a>
+      </div>
+      <div class="galeri-grid" id="galeriSingkat"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ HALAMAN BERITA ============ -->
+<div id="hal-berita" class="hidden">
+  <div class="container" style="padding-top:32px">
+    <div class="section-header">
+      <div><span class="section-title">Semua Berita</span></div>
+      <select id="filterKategori" onchange="renderBeritaPage()" style="padding:7px 12px; border:1.5px solid var(--abu-terang); border-radius:var(--radius-sm); font-size:13px;">
+        <option value="">Semua Kategori</option>
+        <option value="Berita">Berita</option>
+        <option value="Akademik">Akademik</option>
+        <option value="Informasi">Informasi</option>
+        <option value="Event">Event</option>
+      </select>
+    </div>
+    <div class="grid-3" id="gridSemuaBerita"></div>
+  </div>
+</div>
+
+<!-- ============ HALAMAN ARTIKEL ============ -->
+<div id="hal-artikel" class="hidden">
+  <div class="container" style="padding-top:32px; padding-bottom:48px;">
+    <button class="btn btn-abu" onclick="kembaliDariArtikel()" style="margin-bottom:20px;">← Kembali</button>
+    <div class="artikel-wrap" id="artikelKonten"></div>
+  </div>
+</div>
+
+<!-- ============ HALAMAN EVENT ============ -->
+<div id="hal-event" class="hidden">
+  <div class="container" style="padding-top:32px; padding-bottom:48px;">
+    <div class="section-header">
+      <div><span class="section-title">Event & Kegiatan</span></div>
+    </div>
+    <div id="gridSemuaEvent" class="grid-2"></div>
+  </div>
+</div>
+
+<!-- ============ HALAMAN GALERI ============ -->
+<div id="hal-galeri" class="hidden">
+  <div class="container" style="padding-top:32px; padding-bottom:48px;">
+    <div class="section-header">
+      <div><span class="section-title">Galeri Foto</span></div>
+    </div>
+    <div class="galeri-grid" id="gridGaleri" style="grid-template-columns:repeat(4,1fr); gap:14px;"></div>
+  </div>
+</div>
+
+<!-- ============ HALAMAN TENTANG ============ -->
+<div id="hal-tentang" class="hidden">
+  <div class="container" style="padding-top:40px; padding-bottom:60px;">
+    <div class="tentang-wrap">
+      <div class="tentang-icon-wrap">
+        <div class="uin-emblem">🕌</div>
+        <div style="text-align:center; margin-top:12px;">
+          <div style="font-weight:800; color:var(--hijau); font-size:18px;">Seputaruinar</div>
+          <div style="font-size:13px; color:var(--abu-medium);">Portal Resmi Media Kampus</div>
+        </div>
+        <div class="stat-row" style="width:100%">
+          <div class="stat-box"><div class="num">24K+</div><div class="lbl">Pembaca</div></div>
+          <div class="stat-box"><div class="num">380+</div><div class="lbl">Artikel</div></div>
+          <div class="stat-box"><div class="num">2013</div><div class="lbl">Berdiri</div></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title" style="font-size:28px">Tentang Seputaruinar</h2>
+        <p style="margin-top:16px; color:var(--abu-medium); font-size:15px; line-height:1.85">
+          <strong>Seputaruinar</strong> adalah portal informasi digital resmi yang menyajikan berita, kegiatan, dan informasi seputar kampus <strong>UIN Ar-Raniry Banda Aceh</strong>. Hadir sebagai jembatan antara civitas akademika dan masyarakat luas.
+        </p>
+        <p style="margin-top:14px; color:var(--abu-medium); font-size:15px; line-height:1.85">
+          Kami berkomitmen menyajikan informasi yang akurat, cepat, dan terpercaya mengenai kehidupan akademik, penelitian, kegiatan mahasiswa, serta berbagai pencapaian yang diraih oleh sivitas UIN Ar-Raniry.
+        </p>
+        <div style="margin-top:28px; background:var(--abu-sangat-terang); border-radius:var(--radius-lg); padding:22px;">
+          <h4 style="color:var(--hijau); font-size:15px; margin-bottom:12px; font-weight:700;">📍 Kontak Redaksi</h4>
+          <p style="font-size:14px; color:var(--abu-medium); line-height:2">
+            📍 Jl. Syeikh Abdur Rauf Kopelma Darussalam, Banda Aceh<br>
+            📧 redaksi@seputaruinar.ac.id<br>
+            📱 (0651) 7552921<br>
+            🌐 www.seputaruinar.ac.id
+          </p>
+        </div>
+        <div style="margin-top:20px; display:flex; gap:24px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:180px; background:var(--putih); border-radius:var(--radius-md); padding:16px; box-shadow:var(--shadow); border-left:4px solid var(--hijau);">
+            <div style="font-weight:700; color:var(--hijau); margin-bottom:4px;">🎯 Visi</div>
+            <div style="font-size:13px; color:var(--abu-medium)">Menjadi portal kampus terdepan yang inspiratif dan informatif di Aceh.</div>
+          </div>
+          <div style="flex:1; min-width:180px; background:var(--putih); border-radius:var(--radius-md); padding:16px; box-shadow:var(--shadow); border-left:4px solid var(--emas);">
+            <div style="font-weight:700; color:var(--emas); margin-bottom:4px;">🚀 Misi</div>
+            <div style="font-size:13px; color:var(--abu-medium)">Menyajikan informasi akurat, cepat, dan berimbang untuk civitas akademika.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HALAMAN CARI ============ -->
+<div id="hal-cari" class="hidden">
+  <div class="container" style="padding-top:32px; padding-bottom:48px;">
+    <h2 class="section-title">Hasil Pencarian: "<span id="labelCari"></span>"</h2>
+    <div class="search-results" id="hasilCari"></div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Seputaruinar</h4>
+        <p>Portal informasi digital seputar kampus UIN Ar-Raniry Banda Aceh. Menyajikan berita akademik, kegiatan kampus, dan informasi terkini.</p>
+        <div style="margin-top:14px; font-size:20px; display:flex; gap:10px; color:rgba(255,255,255,0.5)">
+          <span style="cursor:pointer">📘</span>
+          <span style="cursor:pointer">🐦</span>
+          <span style="cursor:pointer">📸</span>
+          <span style="cursor:pointer">▶️</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <a href="#" onclick="tampilHalaman('beranda')">Beranda</a>
+        <a href="#" onclick="tampilHalaman('berita')">Berita</a>
+        <a href="#" onclick="tampilHalaman('event')">Event & Kegiatan</a>
+        <a href="#" onclick="tampilHalaman('galeri')">Galeri</a>
+        <a href="#" onclick="tampilHalaman('tentang')">Tentang Kami</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kategori</h4>
+        <a href="#">Akademik</a>
+        <a href="#">Kemahasiswaan</a>
+        <a href="#">Penelitian</a>
+        <a href="#">Internasional</a>
+        <a href="#">Pengumuman</a>
+      </div>
+      <div class="footer-col">
+        <h4>Informasi</h4>
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Pedoman Media</a>
+        <a href="#" onclick="tampilHalaman('tentang')">Hubungi Kami</a>
+        <a href="#" onclick="bukaAdmin()">Portal Admin</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Seputaruinar – Portal Informasi UIN Ar-Raniry. Hak Cipta Dilindungi.</span>
+      <span>Dibuat dengan ❤️ oleh Tim Digital UIN Ar-Raniry</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX GALERI ============ -->
+<div class="lightbox hidden" id="lightbox" onclick="tutupLightbox()">
+  <button class="lightbox-close" onclick="tutupLightbox()">✕</button>
+  <div class="lightbox-inner">
+    <div class="lightbox-emoji" id="lightboxEmoji"></div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<!-- ============ ADMIN LOGIN ============ -->
+<div class="admin-overlay hidden" id="adminLogin">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="ico">🛡️</div>
+      <h2>Panel Admin</h2>
+      <p>Seputaruinar – UIN Ar-Raniry</p>
+    </div>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="Masukkan username" onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Masukkan password" onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <div class="login-err hidden" id="loginErr">❌ Username atau password salah!</div>
+    <button class="btn btn-hijau" style="width:100%; justify-content:center; margin-top:4px; padding:11px" onclick="doLogin()">Masuk ke Panel Admin</button>
+    <button class="btn btn-abu" style="width:100%; justify-content:center; margin-top:8px" onclick="tutupLogin()">Batalkan</button>
+    <div style="margin-top:14px; padding:10px; background:var(--abu-sangat-terang); border-radius:var(--radius-sm); font-size:12px; color:var(--abu-medium); text-align:center">
+      💡 Hint: admin / admin123
+    </div>
+  </div>
+</div>
+
+<!-- ============ PANEL ADMIN ============ -->
+<div class="admin-panel hidden" id="adminPanel">
+  <div class="admin-sidebar">
+    <div class="admin-sidebar-logo">
+      <div class="ico">🛡️</div>
+      <div>
+        <h3>Admin Panel</h3>
+        <p>Seputaruinar</p>
+      </div>
+    </div>
+    <div class="admin-nav">
+      <div class="admin-nav-group">Utama</div>
+      <div class="admin-nav-item active" onclick="adminMenu('dashboard')">
+        <span class="ico-nav">📊</span><span>Dashboard</span>
+      </div>
+      <div class="admin-nav-group">Konten</div>
+      <div class="admin-nav-item" onclick="adminMenu('kelola-berita')">
+        <span class="ico-nav">📰</span><span>Kelola Berita</span>
+      </div>
+      <div class="admin-nav-item" onclick="adminMenu('tambah-berita')">
+        <span class="ico-nav">✏️</span><span>Tambah Berita</span>
+      </div>
+      <div class="admin-nav-item" onclick="adminMenu('kelola-event')">
+        <span class="ico-nav">📅</span><span>Kelola Event</span>
+      </div>
+      <div class="admin-nav-item" onclick="adminMenu('tambah-event')">
+        <span class="ico-nav">➕</span><span>Tambah Event</span>
+      </div>
+      <div class="admin-nav-item" onclick="adminMenu('kelola-galeri')">
+        <span class="ico-nav">🖼️</span><span>Kelola Galeri</span>
+      </div>
+      <div class="admin-nav-group">Interaksi</div>
+      <div class="admin-nav-item" onclick="adminMenu('komentar')">
+        <span class="ico-nav">💬</span><span>Komentar</span>
+      </div>
+      <div class="admin-nav-group">Sistem</div>
+      <div class="admin-nav-item" onclick="adminMenu('pengaturan')">
+        <span class="ico-nav">⚙️</span><span>Pengaturan</span>
+      </div>
+    </div>
+    <div class="admin-sidebar-bottom">
+      <button class="btn btn-merah" style="width:100%; justify-content:center; font-size:12px" onclick="keluarAdmin()">🚪 Keluar</button>
+    </div>
+  </div>
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <h2 id="adminJudulHal">Dashboard</h2>
+      <div style="font-size:13px; color:var(--abu-medium)">👤 Administrator | <button onclick="keluarAdmin()" style="background:none; border:none; cursor:pointer; color:var(--merah); font-size:13px">Keluar</button></div>
+    </div>
+    <div class="admin-content" id="adminKonten"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL EDIT ============ -->
+<div class="modal-overlay hidden" id="modalEdit">
+  <div class="modal-box" id="modalKonten"></div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast hidden" id="toast"></div>
+
+<!-- Menghubungkan ke file JS eksternal sebelum closing body tag -->
+<script src="script.js"></script>
+</body>
+</html>
